@@ -1,0 +1,162 @@
+<style>
+  /* --- Statistik Antrian Hari Ini --- */
+h2 {
+    /* Sudah ada di CSS sebelumnya, pastikan warnanya konsisten */
+    color: #2c3e50;
+    text-align: center;
+    margin-top: 50px; /* Jarak dari elemen sebelumnya */
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+#backToPreviousPageBtn {
+  background: #f1f3f5; /* Warna latar belakang abu-abu terang */
+  color: #495057; /* Warna teks abu-abu gelap */
+  border: 1px solid #ced4da; /* Border tipis */
+  padding: 10px 15px; /* Padding lebih kecil dari tombol utama */
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: block; /* Agar mengambil baris penuh jika tidak diatur flexbox */
+  width: fit-content; /* Sesuaikan lebar dengan konten */
+  margin: 20px; /* Posisi di pojok kiri atas */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Bayangan lembut */
+}
+
+#backToPreviousPageBtn:hover {
+  background: #e9ecef; /* Sedikit lebih gelap saat hover */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+#statistik-list {
+    max-width: 600px; /* Lebar maksimum untuk daftar statistik */
+    margin: 0 auto 50px auto; /* Pusatkan dan berikan margin bawah */
+    list-style: none; /* Hilangkan bullet default */
+    padding: 0;
+    display: grid; /* Gunakan Grid untuk tata letak kartu */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Kolom responsif */
+    gap: 20px; /* Jarak antar kartu */
+}
+
+#statistik-list li {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Bayangan lembut */
+    text-align: center;
+    font-size: 1.15em;
+    color: #34495e;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#statistik-list li:hover {
+    transform: translateY(-5px); /* Efek angkat saat hover */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12); /* Bayangan lebih dalam */
+}
+
+#statistik-list li strong {
+    display: block; /* Agar angka antrian di baris baru */
+    font-size: 2em; /* Ukuran font untuk angka */
+    color: #28a745; /* Warna hijau untuk angka */
+    font-weight: 700;
+    margin-top: 10px;
+}
+#antrian-berlangsung {
+  max-width: 500px;
+  margin: 0 auto;
+  list-style: none;
+  padding: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden; /* Untuk rounded corners pada item pertama/terakhir */
+}
+
+#antrian-berlangsung li {
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1em;
+  color: #555;
+}
+
+#antrian-berlangsung li:last-child {
+  border-bottom: none;
+}
+
+/* Responsif untuk layar lebih kecil */
+@media (max-width: 768px) {
+    #statistik-list {
+        grid-template-columns: 1fr; /* Satu kolom untuk layar kecil */
+        padding: 0 20px; /* Padding samping */
+    }
+}
+</style>
+<button id="backToPreviousPageBtn" style="margin-bottom: 20px; margin-left: 20px;">
+        &lt; Kembali ke Halaman Sebelumnya
+    </button>
+<h2>Statistik Antrian Hari Ini</h2>
+<ul id="statistik-list"></ul>
+
+    <h3 style="text-align: center">Antrian Sedang Berlangsung</h3>
+    <ul id="antrian-berlangsung"></ul>
+
+<script>
+fetch("/api/antrian/statistik")
+  .then(res => res.json())
+  .then(data => {
+    const list = document.getElementById("statistik-list");
+    // Kosongkan list untuk menghindari duplikasi jika fetch dijalankan beberapa kali
+    list.innerHTML = ''; 
+    
+    // Periksa jika ada data
+    if (Object.keys(data).length === 0) {
+        const item = document.createElement("li");
+        item.textContent = "Belum ada antrian yang selesai hari ini.";
+        item.style.gridColumn = '1 / -1'; // Buat item ini merentang seluruh kolom
+        list.appendChild(item);
+    } else {
+        for (let layanan in data) {
+            const item = document.createElement("li");
+            // Menggunakan strong untuk angka agar bisa distyling lebih besar
+            item.innerHTML = `<span>${layanan}</span><strong>${data[layanan]}</strong><span>antrian selesai</span>`;
+            list.appendChild(item);
+        }
+    }
+  })
+  .catch(error => {
+    console.error("Error fetching statistics:", error);
+    const list = document.getElementById("statistik-list");
+    list.innerHTML = '<li style="grid-column: 1 / -1; color: #e74c3c;">Gagal memuat statistik. Silakan coba lagi.</li>';
+  });
+    fetch("/api/antrian/berlangsung")
+    .then(res => res.json())
+    .then(data => {
+      const list = document.getElementById("antrian-berlangsung");
+      for (let layanan in data) {
+        const item = document.createElement("li");
+        item.textContent = `${layanan}: ${data[layanan]}`;
+        list.appendChild(item);
+      }
+    });
+    document.addEventListener('DOMContentLoaded', () => {
+
+    const backToPreviousPageBtn = document.getElementById('backToPreviousPageBtn');
+
+    if (backToPreviousPageBtn) {
+        backToPreviousPageBtn.addEventListener('click', () => {
+            window.history.back(); // Ini adalah fungsi inti untuk kembali ke halaman sebelumnya
+        });
+    }
+});
+</script>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="UTF-8" />
+    <title>Ambil Antrian</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+      /* Reset dan font dasar */
+      body {
+        font-family: "Poppins", sans-serif; /* Menggunakan font Poppins atau fallback sans-serif */
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+        background: linear-gradient(
+          to right,
+          #ece9e6,
+          #ffffff
+        ); /* Latar belakang gradien lembut */
+        color: #333;
+      }
+
+      /* Container utama */
+      h2 {
+        color: #2c3e50;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.2em;
+        font-weight: 700; /* Lebih tebal */
+        letter-spacing: 1px;
+      }
+
+      /* Form styling */
+      #form-antrian {
+        background: white;
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 40px; /* Padding lebih besar */
+        border-radius: 12px; /* Sudut lebih membulat */
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* Bayangan lebih dalam dan lembut */
+        border: 1px solid #e0e0e0; /* Border tipis */
+      }
+
+      #form-antrian label {
+        display: block;
+        margin-bottom: 10px; /* Spasi lebih besar */
+        font-weight: 600;
+        color: #34495e; /* Warna teks label sedikit gelap */
+        font-size: 1.1em;
+      }
+
+      /* Styling untuk input text dan select */
+      #form-antrian input[type="text"],
+      #form-antrian select {
+        width: 100%;
+        padding: 14px; /* Padding lebih besar */
+        margin-bottom: 25px; /* Spasi lebih besar */
+        border: 1px solid #ced4da; /* Border abu-abu */
+        border-radius: 8px; /* Sudut membulat */
+        font-size: 17px;
+        background-color: #f8f9fa; /* Latar belakang input sedikit abu-abu */
+        transition: all 0.3s ease-in-out; /* Transisi untuk fokus dan hover */
+        box-sizing: border-box;
+        color: #495057;
+      }
+
+      #form-antrian input[type="text"]:focus,
+      #form-antrian select:focus {
+        outline: none;
+        border-color: #6a82fb; /* Warna fokus yang lebih cerah */
+        box-shadow: 0 0 0 4px rgba(106, 130, 251, 0.25); /* Bayangan fokus yang lebih menonjol */
+        background-color: #ffffff;
+      }
+
+      #form-antrian button {
+        background: linear-gradient(
+          to right,
+          #6a82fb,
+          #fc5c7d
+        ); /* Gradien pada tombol */
+        color: white;
+        border: none;
+        padding: 15px 25px; /* Padding lebih besar */
+        border-radius: 8px; /* Sudut membulat */
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: 700;
+        width: 100%;
+        transition: all 0.3s ease; /* Transisi yang lebih halus */
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      .star {
+  color: gray;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.star:hover, .star.active {
+  color: gold;
+}
+
+      #form-antrian button:hover {
+        transform: translateY(-3px); /* Efek angkat */
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); /* Bayangan hover lebih dalam */
+        opacity: 0.9;
+      }
+
+      #form-antrian button:disabled {
+        background: #aab8c2; /* Warna abu-abu untuk disabled */
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      /* Hasil antrian */
+      .card-style {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 30px; /* Padding lebih besar */
+        background: linear-gradient(
+          to top right,
+          #d4edda,
+          #f2fcf4
+        ); /* Gradien latar belakang untuk hasil */
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        font-size: 1.3em;
+        color: #155724; /* Warna teks hijau gelap */
+        border: 1px solid #c3e6cb;
+      }
+
+      /* Error message */
+      .error {
+        color: #721c24;
+        background: #f8d7da;
+        padding: 12px;
+        border-radius: 6px;
+        margin: 15px 0;
+        text-align: center;
+        border: 1px solid #f5c6cb;
+      }
+
+      /* Loading state */
+      .loading {
+        color: #856404;
+        background: #fff3cd;
+        padding: 12px;
+        border-radius: 6px;
+        margin: 15px 0;
+        text-align: center;
+        border: 1px solid #ffeeba;
+      }
+
+      /* Styling untuk Antrian Sedang Berlangsung */
+      h3 {
+        color: #2c3e50;
+        text-align: center;
+        margin-top: 50px;
+        margin-bottom: 20px;
+        font-size: 1.8em;
+        font-weight: 600;
+      }
+
+      #antrian-berlangsung {
+        max-width: 500px;
+        margin: 0 auto;
+        list-style: none;
+        padding: 0;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        overflow: hidden; /* Untuk rounded corners pada item pertama/terakhir */
+      }
+
+      #antrian-berlangsung li {
+        padding: 15px 20px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.1em;
+        color: #555;
+      }
+
+      #antrian-berlangsung li:last-child {
+        border-bottom: none;
+      }
+
+      /* Responsif untuk mobile */
+      @media (max-width: 600px) {
+        #form-antrian {
+          padding: 25px;
+        }
+        h2 {
+          font-size: 1.8em;
+        }
+        #form-antrian button {
+          font-size: 16px;
+          padding: 12px 20px;
+        }
+      }
+
+      /* Print styles */
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        #hasil,
+        #hasil * {
+          visibility: visible;
+        }
+        #hasil {
+          position: absolute;
+          top: 50px;
+          left: 50px;
+          box-shadow: none; /* Remove shadow for printing */
+          border: none; /* Remove border for printing */
+          background: none; /* Remove background for printing */
+        }
+      }
+      /* Styling untuk tombol Kembali ke Halaman Sebelumnya */
+      #backToPreviousPageBtn {
+        background: #f1f3f5; /* Warna latar belakang abu-abu terang */
+        color: #495057; /* Warna teks abu-abu gelap */
+        border: 1px solid #ced4da; /* Border tipis */
+        padding: 10px 15px; /* Padding lebih kecil dari tombol utama */
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: block; /* Agar mengambil baris penuh jika tidak diatur flexbox */
+        width: fit-content; /* Sesuaikan lebar dengan konten */
+        margin: 20px; /* Posisi di pojok kiri atas */
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Bayangan lembut */
+      }
+
+      #backToPreviousPageBtn:hover {
+        background: #e9ecef; /* Sedikit lebih gelap saat hover */
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      }
+    </style>
+  </head>
+  <body>
+    <button
+      id="backToPreviousPageBtn"
+      style="margin-bottom: 20px; margin-left: 20px"
+    >
+      &lt; Kembali ke Halaman Sebelumnya
+    </button>
+    <h2>Ambil Nomor Antrian</h2>
+
+    <form id="form-antrian">
+      <label for="nama">Nama:</label>
+      <input type="text" id="nama" required />
+
+      <label for="telp">No. Telepon:</label>
+      <input type="text" id="telp" required />
+
+      <label for="layanan">Pilih Layanan:</label>
+      <select id="layanan" name="layanan" required>
+        <option value="">-- Pilih Layanan --</option>
+      </select>
+
+      <button type="submit" id="submit-btn">Ambil Antrian</button>
+    </form>
+
+    <div id="hasil" class="card-style"></div>
+
+    <h3>Antrian Sedang Berlangsung</h3>
+    <ul id="antrian-berlangsung"></ul>
+
+    <script>
+      // Fungsi untuk menampilkan pesan error
+      function showError(message) {
+        const hasil = document.getElementById("hasil");
+        hasil.innerHTML = `<div class="error">❌ Error: ${message}</div>`;
+      }
+
+      // Fungsi untuk menampilkan loading
+      function showLoading(message) {
+        const hasil = document.getElementById("hasil");
+        hasil.innerHTML = `<div class="loading">⏳ ${message}</div>`;
+      }
+
+      // Fetch layanan dari backend dengan error handling
+      async function loadLayanan() {
+        try {
+          const res = await fetch("/api/layanan");
+          if (!res.ok) {
+            throw new Error(`HTTP error! status: ${res.status}`);
+          }
+          const data = await res.json();
+          const dropdown = document.getElementById("layanan");
+
+          // Clear existing options (except the first one)
+          dropdown.innerHTML = '<option value="">-- Pilih Layanan --</option>';
+
+          data.forEach((layanan) => {
+            const option = document.createElement("option");
+            option.value = layanan.id;
+            option.textContent = layanan.nama;
+            dropdown.appendChild(option);
+          });
+        } catch (error) {
+          console.error("Error loading layanan:", error);
+          showError("Gagal memuat daftar layanan. Silakan refresh halaman.");
+        }
+      }
+
+      // Load layanan saat halaman dimuat
+      loadLayanan();
+
+      // Form submit ambil antrian dengan error handling
+      document
+        .getElementById("form-antrian")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const submitBtn = document.getElementById("submit-btn");
+          const layananId = document.getElementById("layanan").value;
+          const nama = document.getElementById("nama").value.trim();
+          const telp = document.getElementById("telp").value.trim();
+
+          // Validasi input
+          if (!layananId) {
+            showError("Silakan pilih layanan terlebih dahulu.");
+            return;
+          }
+
+          if (!nama) {
+            showError("Nama tidak boleh kosong.");
+            return;
+          }
+
+          if (!telp) {
+            showError("No. telepon tidak boleh kosong.");
+            return;
+          }
+
+          // Disable button dan show loading
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Memproses...";
+          showLoading("Sedang memproses antrian...");
+
+          try {
+            const res = await fetch("/api/antrian/ambil", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify({
+                idLayanan: parseInt(layananId),
+                nama: nama,
+                noTelp: telp,
+              }),
+            });
+
+            if (!res.ok) {
+              const errorData = await res.json().catch(() => ({}));
+              throw new Error(
+                errorData.message || `HTTP error! status: ${res.status}`
+              );
+            }
+
+            const result = await res.json();
+            localStorage.setItem("tiketAntrian", JSON.stringify(result));
+            localStorage.setItem("antrianId", result.id);
+            // Tampilkan hasil sukses
+            document.getElementById("hasil").innerHTML = `
+          <h3>🎫 Nomor Antrian Anda: ${result.nomor}</h3>
+          <p>📅 Tanggal Ambil: ${result.tanggal}</p>
+           <p><strong>Layanan:</strong> ${result.layanan}</p>
+               <p><strong>Loket:</strong> ${result.loket}</p>
+          <p>⏳ Estimasi : ${result.estimasi}</p>
+          <button onclick="window.print()">🖨️ Cetak Tiket</button>
+        `;
+
+            // Reset form
+            document.getElementById("form-antrian").reset();
+
+            // Update antrian berlangsung
+            loadAntrianBerlangsung();
+          } catch (error) {
+            console.error("Error submitting antrian:", error);
+            showError(
+              error.message || "Gagal mengambil antrian. Silakan coba lagi."
+            );
+          } finally {
+            // Re-enable button
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Ambil Antrian";
+          }
+        });
+      document.addEventListener("DOMContentLoaded", () => {
+        const backToPreviousPageBtn = document.getElementById(
+          "backToPreviousPageBtn"
+        );
+
+        if (backToPreviousPageBtn) {
+          backToPreviousPageBtn.addEventListener("click", () => {
+            window.history.back(); // Ini adalah fungsi inti untuk kembali ke halaman sebelumnya
+          });
+        }
+      });
+
+      // Cek tiket sebelumnya di localStorage
+      document.addEventListener("DOMContentLoaded", () => {
+        const tiket = localStorage.getItem("tiketAntrian");
+        if (tiket) {
+          tampilkanTiket(JSON.parse(tiket));
+        }
+      });
+
+      // Fungsi menampilkan tiket
+      function tampilkanTiket(data) {
+        const div = document.getElementById("hasil");
+        div.innerHTML = `
+    <div style="border: 1px solid #ccc; padding: 1rem;">
+      <h3>Tiket Anda</h3>
+      <p><strong>🎫Nomor:</strong> ${data.nomor}</p>
+      <p><strong>📅Tanggal:</strong> ${data.tanggal}</p>
+       <p><strong>Layanan:</strong> ${data.layanan}</p>
+           <p><strong>Loket:</strong> ${data.loket}</p>
+      <p><strong>⏳Estimasi:</strong> ${data.estimasi}</p>
+    <button onclick="window.print()">🖨️ Cetak Tiket</button>
+    </div>
+  `;
+      }
+
+      // Fungsi untuk load antrian berlangsung
+      async function loadAntrianBerlangsung() {
+        try {
+          const res = await fetch("/api/antrian/berlangsung");
+          if (!res.ok) {
+            throw new Error(`HTTP error! status: ${res.status}`);
+          }
+          const data = await res.json();
+          const list = document.getElementById("antrian-berlangsung");
+          list.innerHTML = "";
+
+          for (let layanan in data) {
+            const item = document.createElement("li");
+            item.textContent = `${layanan}: ${data[layanan]}`;
+            list.appendChild(item);
+          }
+        } catch (error) {
+          console.error("Error loading antrian berlangsung:", error);
+          // Tidak perlu show error untuk ini, cukup log
+        }
+      }
+      const antrianId = localStorage.getItem("antrianId"); // simpan saat ambil antrian
+
+// Cek status antrian setiap 10 detik
+setInterval(async () => {
+  const antrianId = localStorage.getItem("antrianId");
+  const sudahRating = localStorage.getItem("sudahRating");
+
+  if (!antrianId || sudahRating) return;
+
+  try {
+    const res = await fetch(`/api/antrian/status?id=${antrianId}`);
+    const data = await res.json();
+
+    if (data.status === "selesai") {
+      showRatingPopup(antrianId);
+    }
+  } catch (e) {
+    console.error("Gagal cek status antrian", e);
+  }
+}, 10000); // setiap 10 detik
+
+
+function showRatingPopup(id) {
+  if (localStorage.getItem("sudahRating")) return;
+
+  // HTML untuk rating bintang
+  const starRatingHTML = `
+    <div class="star-rating" style="font-size: 2rem; text-align: center; margin: 10px 0;">
+      <span class="star" data-value="1">★</span>
+      <span class="star" data-value="2">★</span>
+      <span class="star" data-value="3">★</span>
+      <span class="star" data-value="4">★</span>
+      <span class="star" data-value="5">★</span>
+    </div>
+    <input type="hidden" id="selected-rating" name="rating" required>
+  `;
+
+  // Tampilkan popup rating bintang
+  Swal.fire({
+    title: 'Beri Rating',
+    html: starRatingHTML,
+    showCancelButton: true,
+    confirmButtonText: 'Lanjut',
+    cancelButtonText: 'Batal',
+    didOpen: () => {
+      const stars = document.querySelectorAll('.star');
+      stars.forEach(star => {
+        star.addEventListener('click', () => {
+          const value = star.dataset.value;
+          document.getElementById('selected-rating').value = value;
+          
+          // Reset semua bintang
+          stars.forEach(s => s.style.color = 'gray');
+          
+          // Warnai bintang yang dipilih
+          for (let i = 0; i < value; i++) {
+            stars[i].style.color = 'gold';
+          }
+        });
+      });
+    },
+    preConfirm: () => {
+      const rating = document.getElementById('selected-rating').value;
+      if (!rating) {
+        Swal.showValidationMessage('Pilih rating terlebih dahulu');
+        return false;
+      }
+      return rating;
+    }
+  }).then((ratingResult) => {
+    if (ratingResult.isConfirmed) {
+      const rating = ratingResult.value;
+      
+      // Tampilkan popup komentar
+      Swal.fire({
+        title: 'Tulis Komentar',
+        input: 'textarea',
+        inputPlaceholder: 'Komentar Anda...',
+        showCancelButton: true,
+        confirmButtonText: 'Kirim',
+        cancelButtonText: 'Batal',
+      }).then((commentResult) => {
+        if (commentResult.isConfirmed) {
+          const komentar = commentResult.value || '';
+          
+          // Kirim data ke server
+          fetch("/api/rating", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({
+              antrianId: id,
+              nilai: rating,
+              komentar: komentar
+            })
+          }).then(() => {
+            Swal.fire('Terima Kasih!', 'Feedback Anda sangat berharga.', 'success');
+            localStorage.setItem("sudahRating", true);
+          });
+        }
+      });
+    }
+  });
+}
+
+
+ // pastikan backend kirim id antrian
+
+      // Load antrian berlangsung pertama kali
+      loadAntrianBerlangsung();
+
+      // Auto refresh antrian berlangsung setiap 30 detik
+      setInterval(loadAntrianBerlangsung, 30000);
+    </script>
+  </body>
+</html>

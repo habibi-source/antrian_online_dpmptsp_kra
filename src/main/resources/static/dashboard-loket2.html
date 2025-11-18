@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><title>Admin Loket 1</title></head>
+<body>
+  <h2>Daftar Antrian Loket 2 - Izin Usaha</h2>
+  <table border="1" id="tabel-antrian"><thead>
+    <tr><th>Nomor</th><th>Status</th><th>Aksi</th></tr>
+  </thead><tbody></tbody></table>
+
+  <script>
+    async function loadAntrian() {
+      const res = await fetch("/api/admin/antrian/loket/2"); // Ganti dengan ID Loket sesuai DB
+      const data = await res.json();
+      const tbody = document.querySelector("#tabel-antrian tbody");
+      tbody.innerHTML = "";
+      data.forEach(a => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${a.nomorAntrian}</td>
+          <td>${a.status}</td>
+          <td>
+            <button onclick="panggil(${a.id})">Panggil</button>
+            <button onclick="lewati(${a.id})">Lewati</button>
+            <button onclick="selesai(${a.id})">Selesai</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function panggil(id) {
+      await fetch(`/api/admin/antrian/panggil/${id}`, { method: "POST" });
+      loadAntrian();
+    }
+    async function lewati(id) {
+      await fetch(`/api/admin/antrian/lewati/${id}`, { method: "POST" });
+      loadAntrian();
+    }
+    async function selesai(id) {
+      await fetch(`/api/admin/antrian/selesai/${id}`, { method: "POST" });
+      loadAntrian();
+    }
+
+    loadAntrian();
+    setInterval(loadAntrian, 5000);
+  </script>
+</body>
+</html>

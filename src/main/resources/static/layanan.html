@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Daftar Layanan MPP</title>
+    <style>
+      /* Existing Styles */
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #f9f9f9;
+      }
+/* Styling untuk link "Ambil Antrian Di Sini" */
+/* Styling Umum Modal */
+.modal-content {
+  background-color: #fefefe;
+  margin: 15% auto; /* 15% dari atas dan dipusatkan secara horizontal */
+  padding: 40px;
+  border: 1px solid #888;
+  width: 80%; /* Bisa disesuaikan */
+  max-width: 600px; /* Batasan lebar maksimum */
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow-y: auto; /* Agar bisa scroll jika konten terlalu panjang */
+  max-height: 80vh; /* Batasi tinggi modal */
+}
+
+/* Tombol Close */
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  position: absolute;
+  top: 10px;
+  right: 20px;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Judul dalam Modal */
+.modal-content h2 {
+  color: #2c3e50;
+  font-size: 1.8em;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  text-align: center; /* Pusatkan judul modal */
+}
+
+.modal-content h1 { /* Untuk Layanan, SKCK, Paspor dll. */
+  color: #34495e;
+  font-size: 1.5em;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #eee; /* Garis bawah pemisah */
+  padding-bottom: 5px;
+}
+
+.modal-content p {
+  font-size: 1em;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  color: #555;
+}
+
+/* Styling untuk daftar bernomor tanpa bullet */
+.numbered-list {
+  margin-bottom: 20px;
+  padding-left: 0; /* Pastikan tidak ada padding default */
+}
+
+.list-item {
+  display: flex; /* Menggunakan flexbox untuk penomoran */
+  align-items: flex-start; /* Sejajarkan di bagian atas jika konten panjang */
+  margin-bottom: 10px;
+  font-size: 1em;
+  color: #444;
+  line-height: 1.5; /* Jarak baris yang nyaman */
+}
+
+.list-item span {
+  font-weight: bold;
+  color: #3498db; /* Warna biru untuk nomor */
+  margin-right: 8px; /* Jarak antara nomor dan teks */
+  min-width: 25px; /* Pastikan nomor memiliki lebar minimum agar rapi */
+  text-align: right; /* Sejajarkan nomor ke kanan jika perlu */
+}
+
+/* Gaya untuk sub-item (indentasi) */
+.list-item.sub-item {
+  padding-left: 30px; /* Indentasi untuk sub-poin */
+  font-style: italic; /* Gaya teks miring untuk sub-poin */
+  color: #666;
+}
+
+.list-item.sub-item span {
+    color: #f39c12; /* Warna berbeda untuk sub-nomor */
+}
+
+/* Styling untuk link "Ambil Antrian Di Sini" (sudah ada, pastikan konsisten) */
+.modal-content a {
+  display: inline-block;
+  background: linear-gradient(to right, #28a745, #218838);
+  color: white;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1em;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.modal-content a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  opacity: 0.95;
+}
+
+.modal-content a:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+      header {
+        display: flex;
+        align-items: center;
+        background-color: #ffffff;
+        padding: 15px 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .back-button {
+        background: none;
+        border: none;
+        font-size: 24px;
+        margin-right: 15px;
+        cursor: pointer;
+      }
+
+      h1 {
+        font-size: 18px;
+        color: #333;
+        flex-grow: 1;
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      .service-item {
+        display: flex;
+        align-items: center;
+        background-color: #ffe6e6;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 15px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        cursor: pointer; /* Makes it look clickable */
+      }
+
+      .service-icon {
+        width: 40px;
+        height: 40px;
+        margin-right: 15px;
+      }
+
+      .service-details h2 {
+        margin: 0;
+        font-size: 16px;
+        color: #333;
+      }
+
+      .service-details p {
+        margin: 0;
+        font-size: 14px;
+        color: #666;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgb(0, 0, 0);
+        background-color: rgba(0, 0, 0, 0.4);
+      }
+
+      .modal-content {
+        background-color: #fefefe;
+        margin: 15% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 80%;
+      }
+
+      .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <button class="back-button" onclick="window.history.back()">&lt;</button>
+      <h1>Daftar Layanan MPP</h1>
+    </header>
+    <main>
+      <!-- Service Items -->
+      <div class="service-item" onclick="openModal('modal1')">
+        <img
+          src="assets/icon/DPMPTSP.jpeg"
+          alt="Polresta - SIM"
+          class="service-icon"
+        />
+        <div class="service-details">
+          <h2>DPMPTSP</h2>
+          <p>Kota Surakarta</p>
+        </div>
+      </div>
+      <div class="service-item" onclick="openModal('modal2')">
+        <img
+          src="assets/icon/samsat.jpeg"
+          alt="Bank BRI"
+          class="service-icon"
+        />
+        <div class="service-details">
+          <h2>SAMSAT</h2>
+          <p>Kota Surakarta</p>
+        </div>
+      </div>
+      <div class="service-item" onclick="openModal('modal3')">
+        <img
+          src="assets/icon/polres.jpeg"
+          alt="Bank BRI"
+          class="service-icon"
+        />
+        <div class="service-details">
+          <h2>POLRES</h2>
+          <p>Kota Surakarta</p>
+        </div>
+      </div>
+      <div class="service-item" onclick="openModal('modal4')">
+        <img
+          src="assets/icon/imigrasi.jpeg"
+          alt="Bank BRI"
+          class="service-icon"
+        />
+        <div class="service-details">
+          <h2>IMIGRASI</h2>
+          <p>Kota Surakarta</p>
+        </div>
+      </div>
+      <!-- Add more service items similarly -->
+
+      <!-- Modals -->
+     <div id="modal1" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('modal1')">&times;</span>
+        <h2>DPMPTSP</h2>
+        <p>Detail layanan DPMPTSP.</p>
+
+        <h1>Layanan DPMPTSP</h1>
+        <h2>a. Layanan Informasi DPMPTSP</h2>
+        <p>
+            Layanan Informasi DPMPTSP: Mitra terpercaya Anda untuk investasi dan
+            perizinan di Kabupaten Karanganyar. Dapatkan informasi lengkap dan
+            akurat seputar regulasi, prosedur, peluang investasi, dan data
+            statistik.
+        </p>
+        <h2>b. Layanan Khusus</h2>
+        <p>Layanan khusus kepada kelompok rentan, antara lain:</p>
+        <div class="numbered-list">
+            <div class="list-item"><span>1.</span> Penyandang disabilitas</div>
+            <div class="list-item"><span>2.</span> Lanjut usia</div>
+            <div class="list-item"><span>3.</span> Wanita hamil</div>
+            <div class="list-item"><span>4.</span> Anak-anak</div>
+            <div class="list-item"><span>5.</span> Korban bencana alam</div>
+            <div class="list-item"><span>6.</span> Korban bencana sosial</div>
+        </div>
+        <a href="antrian-ambil.html">Ambil Antrian Di Sini</a>
+    </div>
+</div>
+
+<div id="modal2" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('modal2')">&times;</span>
+        <h2>SAMSAT</h2>
+        <p>Detail layanan SAMSAT.</p>
+        <h2>Pajak Tahunan</h2>
+        <div class="numbered-list">
+            <div class="list-item"><span>1.</span> KTP sesuai STNK</div>
+            <div class="list-item"><span>2.</span> STNK</div>
+        </div>
+        <a href="antrian-ambil.html">Ambil Antrian Di Sini</a>
+    </div>
+</div>
+<div id="modal3" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('modal3')">&times;</span>
+        <h2>POLRES</h2>
+        <p>Detail layanan Polres.</p>
+        <h1>Layanan SKCK</h1>
+        <div class="numbered-list">
+            <div class="list-item"><span>1.</span> Fotocopy KTP 1 Lembar</div>
+            <div class="list-item"><span>2.</span> Fotocopy KK 1 lembar</div>
+            <div class="list-item"><span>3.</span> Fotocopy Ijazah / Akta Lahir 1 lembar (pilih salah satu)</div>
+            <div class="list-item"><span>4.</span> Pas Foto berwarna 4x6 sebanyak 6 lembar dengan latar belakang warna merah</div>
+            <div class="list-item"><span>5.</span> Perpanjang SKCK</div>
+            <div class="list-item sub-item"><span>a.</span> SKCK Lama</div>
+            <div class="list-item sub-item"><span>1.</span> Fotocopy KTP</div>
+            <div class="list-item sub-item"><span>2.</span> Fotocopy KK</div>
+            <div class="list-item sub-item"><span>3.</span> Pas foto 4x6 sebanyak 6 lembar</div>
+        </div>
+        <a href="antrian-ambil.html">Ambil Antrian Di Sini</a>
+    </div>
+</div>
+
+<div id="modal4" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('modal4')">&times;</span>
+        <h2>Imigrasi</h2>
+        <p>Detail layanan IMIGRASI Karanganyar.</p>
+        <h1>Layanan</h1>
+        <h2>Paspor Baru</h2>
+        <div class="numbered-list">
+            <div class="list-item"><span>1.</span> Sudah Mendaftar melalui Aplikasi M-Paspor</div>
+            <div class="list-item"><span>2.</span> Fotocopy KTP Elektronik Aktif</div>
+            <div class="list-item"><span>3.</span> Fotocopy KK</div>
+            <div class="list-item"><span>4.</span> Pilih salah satu : akta kelahiran, ijazah pendidikan tertinggi, buku nikah, akta perkawinan, atau surat pembaptisan</div>
+        </div>
+        <a href="antrian-ambil.html">Ambil Antrian Di Sini</a>
+    </div>
+</div>
+      <!-- Add more modals similarly -->
+    </main>
+
+    <script>
+      function openModal(modalId) {
+        document.getElementById(modalId).style.display = "block";
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+      }
+
+      window.onclick = function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.style.display = "none";
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak Kami - Pelayanan Publik Karanganyar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+      <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Styling Umum */
+body {
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(to right, #ece9e6, #ffffff);
+  color: #333;
+}
+
+h2 {
+  color: #2c3e50;
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.2em;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Container utama halaman kontak */
+.contact-container {
+  max-width: 800px; /* Lebar maksimum untuk konten utama */
+  margin: 0 auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+}
+
+.intro-text {
+  text-align: center;
+  font-size: 1.1em;
+  color: #555;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+/* Styling untuk setiap kartu lokasi */
+.location-card {
+  background: #f8f9fa; /* Latar belakang abu-abu terang untuk kartu */
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border: 1px solid #dee2e6;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.location-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.location-card h3 {
+  color: #34495e;
+  font-size: 1.4em;
+  margin-top: 0;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #e9ecef;
+  padding-bottom: 10px;
+}
+
+.location-card p {
+  color: #495057;
+  font-size: 1em;
+  margin-bottom: 15px;
+  display: flex; /* Untuk menyejajarkan ikon dengan teks */
+  align-items: flex-start;
+  line-height: 1.8;
+}
+
+.location-card p i {
+  margin-right: 10px;
+  color: #6a82fb; /* Warna ikon */
+  font-size: 1.2em;
+  flex-shrink: 0; /* Mencegah ikon menyusut */
+  margin-top: 2px; /* Penyesuaian vertikal */
+}
+
+/* Styling untuk link peta */
+.map-link {
+  display: inline-block;
+  background: #20c997; /* Warna hijau tosca */
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95em;
+  margin-top: 10px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.map-link:hover {
+  background: #17a2b8; /* Sedikit lebih gelap saat hover */
+  transform: translateY(-2px);
+}
+
+.map-link i {
+    margin-left: 8px;
+    font-size: 0.9em;
+}
+
+/* Styling untuk sub-lokasi (jika ada seperti Unit Layanan Paspor) */
+.sub-location {
+    margin-left: 30px; /* Indentasi */
+    border-left: 4px solid #6a82fb; /* Garis vertikal sebagai penanda */
+    padding-left: 20px;
+    background: #e6f0ff; /* Latar belakang lebih terang */
+}
+
+.sub-location h3 {
+    color: #4863f7; /* Warna judul yang berbeda */
+}
+
+
+/* Styling untuk informasi kontak umum (jika diaktifkan) */
+.general-contact-info {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px dashed #ced4da; /* Garis putus-putus sebagai pemisah */
+    text-align: center;
+}
+
+.general-contact-info h3 {
+    color: #2c3e50;
+    font-size: 1.6em;
+    margin-bottom: 20px;
+}
+
+.general-contact-info p {
+    font-size: 1.1em;
+    color: #495057;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.general-contact-info p i {
+    margin-right: 10px;
+    color: #fc5c7d; /* Warna ikon yang berbeda */
+    font-size: 1.3em;
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+  .contact-container {
+    padding: 20px;
+  }
+  h2 {
+    font-size: 1.8em;
+  }
+  .location-card {
+    padding: 20px;
+  }
+  .location-card h3 {
+    font-size: 1.2em;
+  }
+  .sub-location {
+      margin-left: 15px;
+      padding-left: 15px;
+  }
+}
+    </style>
+</head>
+<body>
+    <header class="bg-white shadow sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-green-700">DPMPTSP Karanganyar</h1>
+      <nav class="space-x-4">
+        <a href="index.html" class="text-green-700 font-medium">Beranda</a>
+        <a href="antrian-ambil.html" class="hover:text-green-700">Antrian Digital</a>
+        <a href="layanan.html" class="hover:text-green-700">Layanan</a>
+        <a href="kontak.html" class="hover:text-green-700">Kontak</a>
+        <a href="login.html" class="ml-4 px-4 py-2 bg-green-700 text-white rounded hover:bg-green-800">Login</a>
+      </nav>
+    </div>
+  </header>
+    <div class="contact-container">
+        <h2>Kontak Kami</h2>
+        <p class="intro-text">
+            Temukan lokasi dan detail kontak untuk layanan publik di Karanganyar. Kami siap membantu Anda.
+        </p>
+
+        <div class="location-card">
+            <h3>Mal Pelayanan Publik (MPP) Karanganyar</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Jl. Brigjen Slamet Riyadi, Ngaliyan, Lalung, Kec. Karanganyar, Kab. Karanganyar, Jawa Tengah 57716</p>
+            <a href="https://maps.app.goo.gl/" target="_blank" class="map-link">Lihat di Peta <i class="fas fa-external-link-alt"></i></a>
+        </div>
+
+        <div class="location-card">
+            <h3>SAMSAT Karanganyar (Unit Pengelola Pendapatan Daerah / UPPD)</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Jl. Lawu No. 389, Kel. Cangakan, Kec. Karanganyar, Kab. Karanganyar, Jawa Tengah 57716</p>
+            <a href="https://maps.app.goo.gl/" target="_blank" class="map-link">Lihat di Peta <i class="fas fa-external-link-alt"></i></a>
+        </div>
+
+        <div class="location-card">
+            <h3>Polres Karanganyar</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Jl. Lawu No. 3 (atau No. 2), Padangan, Jungke, Kec. Karanganyar, Kab. Karanganyar, Jawa Tengah 57713</p>
+            <a href="https://maps.app.goo.gl/" target="_blank" class="map-link">Lihat di Peta <i class="fas fa-external-link-alt"></i></a>
+        </div>
+
+        <div class="location-card">
+            <h3>Kantor Imigrasi Kelas I TPI Surakarta</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Jl. Adi Sucipto No. 8, Blukukan, Colomadu, Kab. Karanganyar, Jawa Tengah 57174</p>
+            <a href="https://maps.app.goo.gl/" target="_blank" class="map-link">Lihat di Peta <i class="fas fa-external-link-alt"></i></a>
+        </div>
+
+        <div class="location-card sub-location">
+            <h3>Unit Layanan Paspor Surakarta</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Ruko Saraswati No. 6–7, Solo Baru, Kota Surakarta</p>
+            <a href="https://maps.app.goo.gl/" target="_blank" class="map-link">Lihat di Peta <i class="fas fa-external-link-alt"></i></a>
+        </div>
+
+        </div>
+</body>
+</html>
